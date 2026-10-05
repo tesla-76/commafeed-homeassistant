@@ -1,0 +1,20 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: JSON validation
+        run: python -c "import json; [json.load(open(f)) for f in ['custom_components/commafeed/manifest.json','custom_components/commafeed/strings.json','custom_components/commafeed/translations/en.json','custom_components/commafeed/translations/it.json','custom_components/commafeed/icons.json','hacs.json']]"
+      - name: HACS validation
+        uses: hacs/action@main
+        with:
+          category: integration

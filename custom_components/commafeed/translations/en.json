@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to CommaFeed",
+        "description": "Enter the base URL and an API key (user profile in CommaFeed).",
+        "data": {
+          "base_url": "Base URL",
+          "api_key": "API key",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "base_url": "Base URL of CommaFeed, e.g. https://commafeed.example.com",
+          "api_key": "API key from the user profile page in CommaFeed",
+          "verify_ssl": "Turn off for self-signed certificates"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate CommaFeed",
+        "description": "The API key was rejected. Paste a new one here.",
+        "data": {
+          "api_key": "New API key",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to reach CommaFeed. Check URL and SSL flag.",
+      "invalid_auth": "Authentication failed. Check the API key.",
+      "unknown": "Unexpected error. Check logs."
+    },
+    "abort": {
+      "already_configured": "This CommaFeed server is already configured.",
+      "wrong_account": "This key belongs to a different server."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "CommaFeed settings",
+        "description": "Lightweight polling: 4 small HTTP calls per cycle.",
+        "data": {
+          "scan_interval": "Update interval (minutes)"
+        },
+        "data_description": {
+          "scan_interval": "How often to poll CommaFeed (1-60 minutes, default 5)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread_total": { "name": "Unread total" },
+      "feeds_total": { "name": "Feeds total" },
+      "categories_total": { "name": "Categories total" },
+      "starred_total": { "name": "Starred total" },
+      "version": { "name": "Version" },
+      "latest_article": { "name": "Latest article" }
+    },
+    "binary_sensor": {
+      "server_online": { "name": "Online" }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "sensor": {
+      "unread_total": { "default": "mdi:email-open-outline" },
+      "feeds_total": { "default": "mdi:rss" },
+      "categories_total": { "default": "mdi:folder-multiple" },
+      "starred_total": { "default": "mdi:star" },
+      "version": { "default": "mdi:tag" },
+      "latest_article": { "default": "mdi:newspaper-variant-outline" }
+    },
+    "binary_sensor": {
+      "server_online": { "default": "mdi:server-network" }
+    }
+  }
+}

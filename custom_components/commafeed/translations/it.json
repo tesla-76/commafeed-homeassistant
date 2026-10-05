@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connetti a CommaFeed",
+        "description": "Inserisci l'URL base e una API key (profilo utente in CommaFeed).",
+        "data": {
+          "base_url": "URL base",
+          "api_key": "API key",
+          "verify_ssl": "Verifica certificato SSL"
+        },
+        "data_description": {
+          "base_url": "URL base di CommaFeed, es. https://commafeed.example.com",
+          "api_key": "API key dalla pagina profilo utente in CommaFeed",
+          "verify_ssl": "Disattiva per i certificati self-signed"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Riautentica CommaFeed",
+        "description": "L'API key è stata rifiutata. Incollane una nuova qui.",
+        "data": {
+          "api_key": "Nuova API key",
+          "verify_ssl": "Verifica certificato SSL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile raggiungere CommaFeed. Controlla URL e flag SSL.",
+      "invalid_auth": "Autenticazione fallita. Controlla l'API key.",
+      "unknown": "Errore imprevisto. Controlla i log."
+    },
+    "abort": {
+      "already_configured": "Questo server CommaFeed è già configurato.",
+      "wrong_account": "Questa chiave appartiene a un altro server."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni CommaFeed",
+        "description": "Polling leggero: 4 piccole chiamate HTTP per ciclo.",
+        "data": {
+          "scan_interval": "Intervallo di aggiornamento (minuti)"
+        },
+        "data_description": {
+          "scan_interval": "Ogni quanto interrogare CommaFeed (1-60 minuti, default 5)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread_total": { "name": "Non letti totali" },
+      "feeds_total": { "name": "Feed totali" },
+      "categories_total": { "name": "Categorie totali" },
+      "starred_total": { "name": "Preferiti totali" },
+      "version": { "name": "Versione" },
+      "latest_article": { "name": "Ultimo articolo" }
+    },
+    "binary_sensor": {
+      "server_online": { "name": "In linea" }
+    }
+  }
+}
