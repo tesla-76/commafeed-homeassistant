@@ -5,7 +5,7 @@
       "feeds_total": { "default": "mdi:rss" },
       "categories_total": { "default": "mdi:folder-multiple" },
       "starred_total": { "default": "mdi:star" },
-      "version": { "default": "mdi:tag" },
+      "version": { "default": "mdi:information-slab-box" },
       "latest_article": { "default": "mdi:newspaper-variant-outline" }
     },
     "binary_sensor": {
