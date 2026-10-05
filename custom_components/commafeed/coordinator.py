@@ -46,7 +46,6 @@ class CommaFeedData(TypedDict):
     starred_total: int
     latest: LatestEntry | None
     version: str | None
-    online: bool
 
 
 def _as_int(value: Any) -> int:
@@ -152,5 +151,4 @@ class CommaFeedCoordinator(DataUpdateCoordinator[CommaFeedData]):
             starred_total=int(bundle.get("starred_total", 0)),
             latest=pick_latest(bundle.get("latest", [])),
             version=info.get("version"),
-            online=True,
         )
