@@ -1,6 +1,6 @@
 """Tests for pure helpers (no HA needed): tree walk + latest pick."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from custom_components.commafeed.api import normalize_base_url
 from custom_components.commafeed.coordinator import pick_latest, walk_tree
@@ -36,7 +36,7 @@ def test_pick_latest() -> None:
     assert latest["author"] == "B"
     assert latest["feed_name"] == "Top"
     assert latest["url"] == "https://example.com/new"
-    assert latest["date"] == datetime(2023, 11, 14, 22, 13, 25, tzinfo=timezone.utc)
+    assert latest["date"] == datetime(2023, 11, 14, 22, 13, 25, tzinfo=UTC)
 
 
 def test_pick_latest_empty_or_invalid() -> None:

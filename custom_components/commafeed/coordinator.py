@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any, TypedDict
 
 from homeassistant.config_entries import ConfigEntry
@@ -106,7 +106,7 @@ def pick_latest(entries: list[dict[str, Any]]) -> LatestEntry | None:
         feed_name=best.get("feedName"),
         feed_id=str(best.get("feedId", "")) if best.get("feedId") else None,
         url=best.get("url"),
-        date=datetime.fromtimestamp(best_ts / 1000, tz=timezone.utc),
+        date=datetime.fromtimestamp(best_ts / 1000, tz=UTC),
     )
 
 

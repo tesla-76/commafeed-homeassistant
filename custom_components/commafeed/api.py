@@ -93,7 +93,7 @@ class CommaFeedApi:
                 return await resp.text()
         except (CommaFeedAuthError, CommaFeedError):
             raise
-        except asyncio.TimeoutError as err:
+        except TimeoutError as err:
             raise CommaFeedConnectionError(f"Timeout for {path}: {err}") from err
         except aiohttp.ClientError as err:
             raise CommaFeedConnectionError(
