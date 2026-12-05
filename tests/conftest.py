@@ -81,3 +81,21 @@ def mock_setup_entry() -> Generator[AsyncMock]:
         return_value=True,
     ) as mock:
         yield mock
+
+
+@pytest.fixture
+def mock_api() -> Generator[AsyncMock]:
+    with patch(
+        "custom_components.commafeed.coordinator.CommaFeedApi", autospec=True
+    ) as cls:
+        inst = cls.return_value
+        inst.async_get_all = AsyncMock(
+            return_value={
+                "info": MOCK_INFO,
+                "tree": MOCK_TREE,
+                "latest": MOCK_ENTRIES,
+                "starred_total": 2,
+            }
+        )
+        inst.async_close = AsyncMock(return_value=None)
+        yield inst
